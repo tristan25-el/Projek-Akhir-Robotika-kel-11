@@ -12,7 +12,7 @@ Simulasi robot *line follower* kecepatan tinggi menggunakan **ROS 2 Humble** dan
 | 4 | [Nama Anggota 4] | [NIM 4] |
 
 <!-- Hapus komentar ini dan ganti path gambar jika ingin menambahkan screenshot Gazebo -->
-<!-- ![Preview Simulasi Gazebo](docs/preview_track.png) -->
+![Preview Simulasi Gazebo](docs/preview_track.png) 
 
 ---
 
