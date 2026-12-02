@@ -159,8 +159,8 @@
     </joint>
 
     <gazebo reference="${prefix}_wheel_link">
-      <mu1>1.5</mu1>
-      <mu2>1.5</mu2>
+      <mu1>1.8</mu1>
+      <mu2>1.8</mu2>
       <kp>1000000.0</kp>
       <kd>100.0</kd>
       <material>Gazebo/DarkGrey</material>
@@ -197,8 +197,8 @@
   </joint>
 
   <gazebo reference="front_caster_link">
-    <mu1>0.001</mu1>
-    <mu2>0.001</mu2>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
     <material>Gazebo/Grey</material>
   </gazebo>
 
@@ -227,7 +227,7 @@
       <material>Gazebo/Red</material>
       <sensor type="camera" name="ir_sensor_${idx}">
         <always_on>true</always_on>
-        <update_rate>30.0</update_rate>
+        <update_rate>60.0</update_rate>
         <visualize>false</visualize>
         <camera name="ir_${idx}_cam">
           <horizontal_fov>0.15</horizontal_fov>
@@ -272,8 +272,8 @@
       <right_joint>right_wheel_joint</right_joint>
       <wheel_separation>${wheel_separation}</wheel_separation>
       <wheel_diameter>${wheel_radius * 2.0}</wheel_diameter>
-      <max_wheel_torque>2.0</max_wheel_torque>
-      <max_wheel_acceleration>5.0</max_wheel_acceleration>
+      <max_wheel_torque>30.0</max_wheel_torque>
+      <max_wheel_acceleration>10.0</max_wheel_acceleration>
       <command_topic>cmd_vel</command_topic>
       <odometry_topic>odom</odometry_topic>
       <odometry_frame>odom</odometry_frame>

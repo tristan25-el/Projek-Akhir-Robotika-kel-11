@@ -1,11 +1,11 @@
 pid_line_follower:
   ros__parameters:
-    kp: 0.85
+    kp: 1.8
     ki: 0.00
-    kd: 0.15
-    base_speed: 0.25
-    min_speed: 0.10
-    speed_drop_gain: 0.04
-    max_angular: 2.50
+    kd: 0.35
+    base_speed: 0.8
+    min_speed: 0.3
+    speed_drop_gain: 0.45
+    max_angular: 7.00
     ir_threshold: 120.0
-    control_rate: 50.0
+    control_rate: 60.0

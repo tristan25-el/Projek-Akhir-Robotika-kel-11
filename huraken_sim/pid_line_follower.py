@@ -1,3 +1,4 @@
+import math
 import rclpy
 from rclpy.node import Node
 from rcl_interfaces.msg import SetParametersResult
@@ -9,15 +10,15 @@ class PidLineFollower(Node):
     def __init__(self):
         super().__init__('pid_line_follower')
 
-        self.declare_parameter('kp', 0.90)
+        self.declare_parameter('kp', 1.80)
         self.declare_parameter('ki', 0.00)
-        self.declare_parameter('kd', 0.18)
-        self.declare_parameter('base_speed', 0.22)
-        self.declare_parameter('min_speed', 0.09)
-        self.declare_parameter('speed_drop_gain', 0.035)
-        self.declare_parameter('max_angular', 2.80)
+        self.declare_parameter('kd', 0.35)
+        self.declare_parameter('base_speed', 1.00)
+        self.declare_parameter('min_speed', 0.25)
+        self.declare_parameter('speed_drop_gain', 0.45)
+        self.declare_parameter('max_angular', 7.00)
         self.declare_parameter('ir_threshold', 120.0)
-        self.declare_parameter('control_rate', 50.0)
+        self.declare_parameter('control_rate', 60.0)
 
         self._load_params()
         self.add_on_set_parameters_callback(self._on_param_change)
@@ -51,7 +52,7 @@ class PidLineFollower(Node):
         self.timer = self.create_timer(self.dt, self._control_loop)
         self.log_counter = 0
 
-        self.get_logger().info('Node PID Line Follower (Smooth Transition) aktif.')
+        self.get_logger().info('Node PID Line Follower (Smooth Transition + Exponential Braking) aktif.')
 
     def _load_params(self):
         self.kp = self.get_parameter('kp').value
@@ -84,7 +85,6 @@ class PidLineFollower(Node):
         dark_count = sum(dark_bits)
         cmd = Twist()
 
-        # Tahan lurus singkat saat melintasi batas WHT <-> BLK
         if self.transition_hold > 0:
             self.transition_hold -= 1
             mode = 'TRN'
@@ -105,7 +105,7 @@ class PidLineFollower(Node):
 
         elif 6 <= dark_count <= 8:
             if self.last_mode == 'BLK' and abs(self.last_valid_error) < 1.5:
-                self.transition_hold = int(0.14 * self.control_rate)
+                self.transition_hold = int(0.07 * self.control_rate)
             self.last_mode = 'WHT'
             mode = 'WHT'
             bits = [1 - b for b in dark_bits]
@@ -116,10 +116,9 @@ class PidLineFollower(Node):
             cmd.linear.x, cmd.angular.z = self._compute_pid(error)
 
         elif 1 <= dark_count <= 5:
-            # Deteksi batas miring saat keluar dari WHT (blok gelap menempel tepi)
             is_edge_block = (dark_count >= 4) and (dark_bits[0] == 1 or dark_bits[8] == 1)
             if self.last_mode == 'WHT' and is_edge_block:
-                self.transition_hold = int(0.14 * self.control_rate)
+                self.transition_hold = int(0.07 * self.control_rate)
                 mode = 'TRN'
                 bits = dark_bits
                 error = 0.0
@@ -137,16 +136,19 @@ class PidLineFollower(Node):
         else:
             bits = dark_bits
             self.lost_counter += 1
-            gap_limit = int(0.45 * self.control_rate)
+            # 0.25 detik pada 0.70 m/s = ~17.5 cm (cukup melompati celah 11 cm tanpa bablas di tikungan)
+            gap_limit = int(0.25 * self.control_rate)
 
-            if abs(self.last_valid_error) < 1.2 and self.lost_counter <= gap_limit:
+            if abs(self.last_valid_error) < 2.2 and self.lost_counter <= gap_limit:
                 mode = 'GAP'
                 error = 0.0
-                cmd.linear.x = float(self.base_speed * 0.80)
+                self.prev_error = 0.0
+                cmd.linear.x = float(self.base_speed * 0.70)
                 cmd.angular.z = 0.0
             else:
                 mode = 'REC'
                 error = self.last_valid_error
+                self.prev_error = error
                 turn_dir = 1.0 if self.last_valid_error >= 0.0 else -1.0
                 cmd.linear.x = float(self.min_speed * 0.45)
                 cmd.angular.z = float(turn_dir * self.max_angular * 0.65)
@@ -173,7 +175,10 @@ class PidLineFollower(Node):
 
         angular_z = (self.kp * error) + (self.ki * self.integral) + (self.kd * derivative)
         angular_z = max(-self.max_angular, min(self.max_angular, angular_z))
-        linear_x = max(self.min_speed, self.base_speed - self.speed_drop_gain * abs(error))
+
+        linear_x = self.min_speed + (self.base_speed - self.min_speed) * math.exp(
+            -self.speed_drop_gain * (error ** 2)
+        )
         return float(linear_x), float(angular_z)
 
     def stop_robot(self):

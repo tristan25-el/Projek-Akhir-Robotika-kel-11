@@ -3,56 +3,34 @@ import os
 
 # Format: (x, y, radius_lengkungan, mode_segmen_berikutnya)
 WAYPOINTS = [
-    ( 1.70, -1.70, 0.25, 'BLK'),   # 0: Trek lurus bawah (arah ke kiri)
-    (-1.70, -1.70, 0.25, 'BLK'),   # 1: Sudut kiri bawah
-    (-1.70, -1.10, 0.18, 'BLK'),   # 2: Kait kiri bawah
-    (-1.30, -1.10, 0.13, 'BLK'),   # 3
-    (-1.30, -1.35, 0.13, 'BLK'),   # 4
-    (-0.85, -1.35, 0.18, 'BLK'),   # 5
-    (-0.85, -0.90, 0.18, 'BLK'),   # 6
-    (-1.25, -0.90, 0.16, 'BLK'),   # 7
-    (-1.25, -0.50, 0.00, 'WHT'),   # 8: Masuk Zona White Line Kiri
-    (-1.25, -0.15, 0.12, 'WHT'),   # 9
-    (-1.78,  0.35, 0.12, 'WHT'),   # 10
-    (-1.78,  0.95, 0.12, 'WHT'),   # 11
-    (-1.45,  1.35, 0.12, 'WHT'),   # 12
-    (-1.45,  1.75, 0.22, 'WHT'),   # 13: Puncak loop kiri
-    (-0.80,  1.75, 0.22, 'WHT'),   # 14
-    (-0.80,  1.40, 0.12, 'WHT'),   # 15
-    (-1.35,  0.85, 0.12, 'WHT'),   # 16
-    (-1.35,  0.28, 0.18, 'WHT'),   # 17: U-turn dalam zona kiri (diperlebar)
-    (-0.70,  0.28, 0.18, 'WHT'),   # 18
-    (-0.70,  0.65, 0.00, 'BLK'),   # 19: Keluar Zona White Line Kiri (jalur lurus lega)
-    (-0.70,  1.00, 0.12, 'BLK'),   # 20: Jarak aman ~23 cm dari alas diagonal
-    (-0.35,  1.00, 0.08, 'BLK'),   # 21
-    ( 0.00,  0.55, 0.00, 'DASH'),  # 22: Lembah V tajam -> garis putus-putus
-    ( 0.75,  1.35, 0.00, 'BLK'),   # 23: Puncak tajam atas
-    ( 1.15,  0.95, 0.08, 'BLK'),   # 24
-    ( 1.65,  0.95, 0.18, 'BLK'),   # 25: Sudut kanan atas
-    ( 1.65,  0.40, 0.16, 'BLK'),   # 26: Kait kanan
-    ( 1.25,  0.40, 0.16, 'BLK'),   # 27
-    ( 1.25,  0.80, 0.25, 'BLK'),   # 28: Puncak lengkungan C
-    ( 0.45,  0.80, 0.25, 'BLK'),   # 29
-    ( 0.45,  0.40, 0.00, 'WHT'),   # 30: Masuk Zona White Line Kanan (lurus dulu)
-    ( 0.45,  0.10, 0.15, 'WHT'),   # 31
-    ( 1.00,  0.10, 0.15, 'WHT'),   # 32: Vertikal turun di zona kanan
-    ( 1.00, -1.08, 0.00, 'BLK'),   # 33: Keluar Zona White Line Kanan
-    ( 1.00, -1.42, 0.16, 'BLK'),   # 34: U-turn bawah (lurus keluar lebih panjang)
-    ( 0.55, -1.42, 0.16, 'BLK'),   # 35: Naik melewati persimpangan
-    ( 0.55, -0.35, 0.25, 'BLK'),   # 36: Lengkungan spiral luar
-    (-0.15, -0.10, 0.30, 'BLK'),   # 37
-    (-0.65, -0.35, 0.25, 'BLK'),   # 38
-    (-0.65, -1.15, 0.25, 'BLK'),   # 39
-    (-0.10, -1.35, 0.20, 'BLK'),   # 40
-    ( 0.15, -1.15, 0.15, 'BLK'),   # 41: Naik melewati persimpangan
-    ( 0.15, -0.45, 0.18, 'BLK'),   # 42: Puncak spiral dalam
-    (-0.30, -0.45, 0.18, 'BLK'),   # 43
-    (-0.30, -0.90, 0.18, 'BLK'),   # 44: Keluar lurus ke kanan (persimpangan 3x)
-    ( 0.78, -0.90, 0.00, 'WHT'),   # 45: Masuk Zona White Line Kanan (horizontal)
-    ( 1.25, -0.90, 0.08, 'WHT'),   # 46
-    ( 1.45, -0.70, 0.08, 'WHT'),   # 47
-    ( 1.70, -0.70, 0.12, 'WHT'),   # 48
-    ( 1.70, -1.15, 0.00, 'BLK'),   # 49: Keluar Zona White Line Kanan -> tutup loop
+    ( 1.58, -1.70, 0.25, 'BLK'),   # 0: Trek lurus bawah diperpendek (arah ke kiri)
+    (-0.85, -1.70, 0.25, 'BLK'),   # 1: Sudut kiri bawah
+    (-0.85, -0.90, 0.16, 'BLK'),   # 2: S-curve menuju zona white line kiri
+    (-1.25, -0.90, 0.16, 'BLK'),   # 3
+    (-1.25, -0.50, 0.00, 'WHT'),   # 4: Masuk Zona White Line Kiri (lurus vertikal)
+    (-1.25,  1.00, 0.30, 'WHT'),   # 5: 1 tikungan halus 90° ke kanan (r = 30 cm)
+    (-0.55,  1.00, 0.00, 'BLK'),   # 6: Keluar Zona White Line Kiri (lurus horizontal)
+    (-0.35,  1.00, 0.08, 'BLK'),   # 7: Menuju lembah V tajam
+    ( 0.00,  0.55, 0.00, 'DASH'),  # 8: Lembah V tajam -> garis putus-putus
+    ( 0.75,  1.35, 0.00, 'BLK'),   # 9: Puncak tajam atas
+    ( 1.15,  0.95, 0.08, 'BLK'),   # 10
+    ( 1.65,  0.95, 0.18, 'BLK'),   # 11: Sudut kanan atas
+    ( 1.65,  0.40, 0.16, 'BLK'),   # 12: Kait kanan
+    ( 1.25,  0.40, 0.16, 'BLK'),   # 13
+    ( 1.25,  0.80, 0.25, 'BLK'),   # 14: Puncak lengkungan C
+    ( 0.45,  0.80, 0.25, 'BLK'),   # 15
+    ( 0.45,  0.40, 0.00, 'WHT'),   # 16: Masuk Zona White Line Kanan (lurus dulu)
+    ( 0.45,  0.10, 0.15, 'WHT'),   # 17
+    ( 1.00,  0.10, 0.15, 'WHT'),   # 18: Vertikal turun di zona kanan
+    ( 1.00, -1.08, 0.00, 'BLK'),   # 19: Keluar Zona White Line Kanan
+    ( 1.00, -1.42, 0.16, 'BLK'),   # 20: U-turn bawah
+    ( 0.55, -1.42, 0.16, 'BLK'),   # 21: Naik melewati persimpangan
+    ( 0.55, -0.25, 0.30, 'BLK'),   # 22: 1 putaran melingkar di tengah (atas kanan)
+    (-0.50, -0.25, 0.30, 'BLK'),   # 23: Atas kiri lingkaran tengah
+    (-0.50, -0.90, 0.28, 'BLK'),   # 24: Bawah kiri -> keluar lurus ke kanan
+    ( 0.78, -0.90, 0.00, 'WHT'),   # 25: Masuk Zona White Line Kanan (horizontal)
+    ( 1.58, -0.90, 0.22, 'WHT'),   # 26: 1 tikungan halus 90° ke bawah
+    ( 1.58, -1.30, 0.00, 'BLK'),   # 27: Keluar Zona White Line Kanan -> tutup loop
 ]
 
 LINE_W = 0.032
