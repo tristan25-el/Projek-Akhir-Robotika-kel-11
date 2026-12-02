@@ -6,10 +6,11 @@ Simulasi robot *line follower* kecepatan tinggi menggunakan **ROS 2 Humble** dan
 
 | No | Nama | NIM |
 | :---: | :--- | :--- |
-| 1 | [Nama Anggota 1] | [NIM 1] |
-| 2 | [Nama Anggota 2] | [NIM 2] |
-| 3 | [Nama Anggota 3] | [NIM 3] |
-| 4 | [Nama Anggota 4] | [NIM 4] |
+| 1 | Bernardinus Farel Radhitya | 25/564850/PA/23814 |
+| 2 | Chrisna Ariesta Lai | 25/556653/PA/23376|
+| 3 | Muhammad Faizzain Irsyad Ramadhan | 25/564743/PA/23802 |
+| 4 | Tristan Immanuel Munthe | 25/561701/PA/23682 |
+
 ---
 
 ## Preview Simulasi
@@ -20,23 +21,23 @@ Simulasi robot *line follower* kecepatan tinggi menggunakan **ROS 2 Humble** dan
 
 ## Fitur Utama & Arsitektur Sistem
 
-* **Model Robot (`urdf/huraken_robot.urdf.xacro`)**
-  * Penggerak *differential drive* (`diff_drive_controller`) yang dikendalikan melalui topik `/cmd_vel`.
-  * Array **9 sensor IR** di bagian depan (`/ir_0/image_raw` hingga `/ir_8/image_raw`) dengan `update_rate` sebesar **`60 Hz`**.
-* **Generator Lintasan (`worlds/generate_track.py`)**
-  * Menghasilkan file dunia Gazebo (`worlds/line_track.world`) secara prosedural dari daftar *waypoint*.
-  * Mencakup elemen tantangan lengkap: garis hitam di latar putih (`BLK`), zona inversi garis putih di latar hitam (`WHT`), garis putus-putus (`GAP`), lembah/tikungan tajam V, lengkungan halus, dan persimpangan (`CRS`).
-* **Kontroler PID & State Machine (`huraken_sim/pid_line_follower.py`)**
-  * Berjalan pada *control loop* **`60 Hz`** dengan dukungan *live parameter tuning* melalui `ros2 param set`.
-  * **Pengereman Eksponensial:** Mengatur kecepatan linear secara adaptif berdasarkan besar error agar robot melaju penuh di trek lurus dan mengerem halus di tikungan:
+- **Model Robot (`urdf/huraken_robot.urdf.xacro`)**
+  - Penggerak *differential drive* (`diff_drive_controller`) yang dikendalikan melalui topik `/cmd_vel`.
+  - Array **9 sensor IR** di bagian depan (`/ir_0/image_raw` hingga `/ir_8/image_raw`) dengan `update_rate` sebesar **`60 Hz`**.
+- **Generator Lintasan (`worlds/generate_track.py`)**
+  - Menghasilkan file dunia Gazebo (`worlds/line_track.world`) secara prosedural dari daftar *waypoint*.
+  - Mencakup elemen tantangan lengkap: garis hitam di latar putih (`BLK`), zona inversi garis putih di latar hitam (`WHT`), garis putus-putus (`GAP`), lembah/tikungan tajam V, lengkungan halus, dan persimpangan (`CRS`).
+- **Kontroler PID & State Machine (`huraken_sim/pid_line_follower.py`)**
+  - Berjalan pada *control loop* **`60 Hz`** dengan dukungan *live parameter tuning* melalui `ros2 param set`.
+  - **Pengereman Eksponensial:** Mengatur kecepatan linear secara adaptif berdasarkan besar error agar robot melaju penuh di trek lurus dan mengerem halus di tikungan:
     $$v = v_{\min} + (v_{\text{base}} - v_{\min}) \cdot e^{-k \cdot e^2}$$
-  * **6 Mode Operasi:**
-    * `BLK` — Mengikuti garis hitam di atas lantai putih.
-    * `WHT` — Mengikuti garis putih di atas alas hitam (inversi otomatis).
-    * `TRN` — Penahan transisi singkat saat berpindah antara zona `BLK` dan `WHT`.
-    * `CRS` — Melaju lurus melewati persimpangan (seluruh 9 sensor membaca hitam).
-    * `GAP` — Meluncur lurus melompati celah garis putus-putus.
-    * `REC` — Mode pemulihan (*recovery*) ketika seluruh sensor kehilangan garis di tikungan tajam.
+- **6 Mode Operasi:**
+  - `BLK` — Mengikuti garis hitam di atas lantai putih.
+  - `WHT` — Mengikuti garis putih di atas alas hitam (inversi otomatis).
+  - `TRN` — Penahan transisi singkat saat berpindah antara zona `BLK` dan `WHT`.
+  - `CRS` — Melaju lurus melewati persimpangan (seluruh 9 sensor membaca hitam).
+  - `GAP` — Meluncur lurus melompati celah garis putus-putus.
+  - `REC` — Mode pemulihan (*recovery*) ketika seluruh sensor kehilangan garis di tikungan tajam.
 
 ---
 
@@ -46,6 +47,8 @@ Simulasi robot *line follower* kecepatan tinggi menggunakan **ROS 2 Humble** dan
 Projek-Akhir-Robotika-kel-11/
 ├── config/
 │   └── pid_params.yaml            # Konfigurasi parameter PID dan kecepatan
+├── docs/
+│   └── preview_track.png          # Tangkapan layar simulasi lintasan di Gazebo
 ├── huraken_sim/
 │   ├── __init__.py
 │   └── pid_line_follower.py       # Node ROS 2 kontroler PID & state machine
@@ -57,6 +60,7 @@ Projek-Akhir-Robotika-kel-11/
 │   ├── generate_track.py          # Skrip Python generator lintasan SDF
 │   └── line_track.world           # File world Gazebo hasil generate
 ├── package.xml
+├── setup.cfg
 ├── setup.py
 └── README.md
 ```
@@ -66,10 +70,31 @@ Projek-Akhir-Robotika-kel-11/
 ## Prasyarat & Instalasi
 
 ### Prasyarat
-* Ubuntu 22.04 (atau Docker container ROS 2 Humble)
-* ROS 2 Humble Hawksbill
-* Gazebo Classic 11 (`ros-humble-gazebo-ros-pkgs`, `ros-humble-xacro`)
-* Python 3
+- Ubuntu 22.04 (atau Docker container ROS 2 Humble)
+- ROS 2 Humble Hawksbill
+- Gazebo Classic 11 (`ros-humble-gazebo-ros-pkgs`, `ros-humble-xacro`)
+- Python 3
+
+### Catatan Pengguna Docker (Opsional)
+Jika menjalankan simulasi di dalam Docker container (misalnya pada host Ubuntu 24.04), pastikan akses GUI (X11) sudah diaktifkan dari terminal **host**:
+
+```bash
+# 1. Izinkan akses tampilan GUI ke Docker (jalankan di host)
+xhost +local:docker
+
+# 2. Jalankan container (contoh menggunakan image ROS 2 Humble Desktop)
+docker run -it --name ros2_humble \
+  --env="DISPLAY=$DISPLAY" \
+  --env="QT_X11_NO_MITSHM=1" \
+  --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
+  --net=host \
+  osrf/ros:humble-desktop bash
+```
+
+Untuk membuka **Terminal 2** di dalam container yang sama, jalankan dari terminal host baru:
+```bash
+docker exec -it ros2_humble bash
+```
 
 ### Langkah Build
 ```bash
@@ -78,7 +103,7 @@ mkdir -p ~/robotika_ws/src
 cd ~/robotika_ws/src
 
 # 2. Clone repositori
-git clone [https://github.com/](https://github.com/)<username>/Projek-Akhir-Robotika-kel-11.git
+git clone [https://github.com/tristan25-el/Projek-Akhir-Robotika-kel-11.git](https://github.com/tristan25-el/Projek-Akhir-Robotika-kel-11.git)
 
 # 3. Build paket dengan symlink-install
 cd ~/robotika_ws
@@ -92,7 +117,7 @@ source install/setup.bash
 
 ## Cara Menjalankan Simulasi
 
-Buka **dua terminal** di dalam lingkungan ROS 2 Humble:
+Buka **dua terminal** di dalam lingkungan ROS 2 Humble (jika memakai Docker, gunakan `docker exec -it ros2_humble bash` untuk terminal kedua):
 
 ### Terminal 1 — Jalankan Gazebo & Spawn Robot
 ```bash
@@ -153,6 +178,7 @@ Restart `huraken_gazebo.launch.py` agar perubahan pada `worlds/line_track.world`
 
 ## Troubleshooting
 
-* **Model atau plugin Gazebo gagal dimuat:** Pastikan `source /usr/share/gazebo/setup.sh` sudah dijalankan sebelum `ros2 launch`.
-* **Simulasi berjalan lambat (*Real Time Factor* < 0.85):** Kurangi resolusi 9 kamera sensor IR di `urdf/huraken_robot.urdf.xacro` (misalnya dari `8x8` menjadi `4x4`) untuk meringankan beban CPU.
-* **Robot tidak bergerak saat node PID aktif:** Pastikan tidak ada node lain yang mempublikasikan ke `/cmd_vel` dan periksa aliran data sensor dengan `ros2 topic hz /ir_0/image_raw`.
+- **Jendela Gazebo gagal terbuka di Docker (`cannot connect to X server`):** Jalankan `xhost +local:docker` di terminal host sebelum meluncurkan Gazebo.
+- **Model atau plugin Gazebo gagal dimuat:** Pastikan `source /usr/share/gazebo/setup.sh` sudah dijalankan sebelum `ros2 launch`.
+- **Simulasi berjalan lambat (*Real Time Factor* < 0.85):** Kurangi resolusi 9 kamera sensor IR di `urdf/huraken_robot.urdf.xacro` (misalnya dari `8x8` menjadi `4x4`) untuk meringankan beban CPU.
+- **Robot tidak bergerak saat node PID aktif:** Pastikan tidak ada node lain yang mempublikasikan ke `/cmd_vel` dan periksa aliran data sensor dengan `ros2 topic hz /ir_0/image_raw`.
