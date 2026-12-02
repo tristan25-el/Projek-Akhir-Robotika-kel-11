@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python & ROS 2 artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+install/
+log/
+.vscode/
