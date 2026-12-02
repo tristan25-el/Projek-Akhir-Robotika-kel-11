@@ -1,0 +1,287 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="huraken_line_follower">
+
+  <!-- ==================== PARAMETER DIMENSI ==================== -->
+  <xacro:property name="wheel_radius" value="0.022"/>
+  <xacro:property name="wheel_width" value="0.016"/>
+  <xacro:property name="wheel_separation" value="0.156"/>
+  <xacro:property name="chassis_z" value="0.005"/>
+  <xacro:property name="ir_z" value="-0.004"/> <!-- 18 mm dari lantai -->
+
+  <!-- ==================== MATERIAL WARNA ==================== -->
+  <material name="pcb_black">
+    <color rgba="0.08 0.08 0.09 1.0"/>
+  </material>
+  <material name="tire_dark">
+    <color rgba="0.18 0.18 0.20 1.0"/>
+  </material>
+  <material name="hub_green">
+    <color rgba="0.10 0.75 0.35 1.0"/>
+  </material>
+  <material name="board_blue">
+    <color rgba="0.10 0.35 0.70 1.0"/>
+  </material>
+  <material name="sensor_red">
+    <color rgba="0.85 0.15 0.15 1.0"/>
+  </material>
+
+  <!-- ==================== BASE FOOTPRINT & CHASSIS ==================== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <!-- 1. Dek Belakang (Tempat Motor & Controller) -->
+    <visual>
+      <origin xyz="0.0 0.0 ${chassis_z}" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.080 0.110 0.003"/>
+      </geometry>
+      <material name="pcb_black"/>
+    </visual>
+
+    <!-- 2. Modul STM32 Blue Pill + OLED di atas Dek Belakang -->
+    <visual>
+      <origin xyz="0.005 0.0 ${chassis_z + 0.007}" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.055 0.032 0.011"/>
+      </geometry>
+      <material name="board_blue"/>
+    </visual>
+
+    <!-- 3. Motor Kiri & Kanan -->
+    <visual>
+      <origin xyz="0.0 0.052 ${chassis_z + 0.004}" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.013" length="0.038"/>
+      </geometry>
+      <material name="tire_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0 -0.052 ${chassis_z + 0.004}" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.013" length="0.038"/>
+      </geometry>
+      <material name="tire_dark"/>
+    </visual>
+
+    <!-- 4. Leher Tengah PCB (Neck Boom) -->
+    <visual>
+      <origin xyz="0.105 0.0 ${chassis_z}" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.135 0.030 0.003"/>
+      </geometry>
+      <material name="pcb_black"/>
+    </visual>
+
+    <!-- 5. Kepala Sensor Tengah + Sayap Jangkar Kiri & Kanan (Huraken) -->
+    <visual>
+      <origin xyz="0.175 0.0 ${chassis_z}" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.026 0.096 0.003"/>
+      </geometry>
+      <material name="pcb_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.156 0.068 ${chassis_z}" rpy="0 0 -0.6109"/>
+      <geometry>
+        <box size="0.024 0.064 0.003"/>
+      </geometry>
+      <material name="pcb_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.156 -0.068 ${chassis_z}" rpy="0 0 0.6109"/>
+      <geometry>
+        <box size="0.024 0.064 0.003"/>
+      </geometry>
+      <material name="pcb_black"/>
+    </visual>
+
+    <!-- Collision Sasis Utama -->
+    <collision>
+      <origin xyz="0.085 0.0 ${chassis_z}" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.210 0.110 0.012"/>
+      </geometry>
+    </collision>
+
+    <!-- Inersia Sasis (Massa ~0.45 kg) -->
+    <inertial>
+      <origin xyz="0.065 0.0 0.005" rpy="0 0 0"/>
+      <mass value="0.45"/>
+      <inertia ixx="0.0006" ixy="0.0" ixz="0.0"
+               iyy="0.0018" iyz="0.0" izz="0.0022"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== RODA PENGGERAK (KIRI & KANAN) ==================== -->
+  <xacro:macro name="drive_wheel" params="prefix y_offset">
+    <link name="${prefix}_wheel_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <material name="tire_dark"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius * 0.65}" length="${wheel_width + 0.001}"/>
+        </geometry>
+        <material name="hub_green"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <mass value="0.05"/>
+        <inertia ixx="0.000007" ixy="0" ixz="0"
+                 iyy="0.000007" iyz="0" izz="0.000012"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="0.0 ${y_offset} 0.0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+
+    <gazebo reference="${prefix}_wheel_link">
+      <mu1>1.5</mu1>
+      <mu2>1.5</mu2>
+      <kp>1000000.0</kp>
+      <kd>100.0</kd>
+      <material>Gazebo/DarkGrey</material>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:drive_wheel prefix="left" y_offset="${wheel_separation / 2.0}"/>
+  <xacro:drive_wheel prefix="right" y_offset="${-wheel_separation / 2.0}"/>
+
+  <!-- ==================== CASTER DEPAN (GESEK RENDAH) ==================== -->
+  <link name="front_caster_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.008"/>
+      </geometry>
+      <material name="tire_dark"/>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.008"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.02"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0"
+               iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+  </link>
+
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster_link"/>
+    <origin xyz="0.165 0.0 ${-(wheel_radius - 0.008)}" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="front_caster_link">
+    <mu1>0.001</mu1>
+    <mu2>0.001</mu2>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <!-- ==================== MACRO 9 SENSOR IR ARRAY ==================== -->
+  <xacro:macro name="ir_sensor" params="idx x_pos y_pos">
+    <link name="ir_${idx}_link">
+      <visual>
+        <geometry>
+          <box size="0.004 0.004 0.003"/>
+        </geometry>
+        <material name="sensor_red"/>
+      </visual>
+      <inertial>
+        <mass value="0.001"/>
+        <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/>
+      </inertial>
+    </link>
+
+    <joint name="ir_${idx}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="ir_${idx}_link"/>
+      <origin xyz="${x_pos} ${y_pos} ${ir_z}" rpy="0 1.5707963 0"/>
+    </joint>
+
+    <gazebo reference="ir_${idx}_link">
+      <material>Gazebo/Red</material>
+      <sensor type="camera" name="ir_sensor_${idx}">
+        <always_on>true</always_on>
+        <update_rate>30.0</update_rate>
+        <visualize>false</visualize>
+        <camera name="ir_${idx}_cam">
+          <horizontal_fov>0.15</horizontal_fov>
+          <image>
+            <width>8</width>
+            <height>8</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.005</near>
+            <far>0.1</far>
+          </clip>
+        </camera>
+        <plugin name="ir_${idx}_plugin" filename="libgazebo_ros_camera.so">
+          <camera_name>ir_${idx}</camera_name>
+          <frame_name>ir_${idx}_link</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Penempatan 9 Sensor IR dari Sayap Kiri (ir_0) ke Sayap Kanan (ir_8) -->
+  <xacro:ir_sensor idx="0" x_pos="0.142" y_pos="0.088"/>
+  <xacro:ir_sensor idx="1" x_pos="0.155" y_pos="0.068"/>
+  <xacro:ir_sensor idx="2" x_pos="0.172" y_pos="0.045"/>
+  <xacro:ir_sensor idx="3" x_pos="0.178" y_pos="0.022"/>
+  <xacro:ir_sensor idx="4" x_pos="0.180" y_pos="0.000"/>
+  <xacro:ir_sensor idx="5" x_pos="0.178" y_pos="-0.022"/>
+  <xacro:ir_sensor idx="6" x_pos="0.172" y_pos="-0.045"/>
+  <xacro:ir_sensor idx="7" x_pos="0.155" y_pos="-0.068"/>
+  <xacro:ir_sensor idx="8" x_pos="0.142" y_pos="-0.088"/>
+
+  <!-- ==================== WARNA CHASSIS & PLUGIN DIFF DRIVE ==================== -->
+  <gazebo reference="base_link">
+    <material>Gazebo/FlatBlack</material>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="diff_drive_controller" filename="libgazebo_ros_diff_drive.so">
+      <update_rate>50</update_rate>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_separation}</wheel_separation>
+      <wheel_diameter>${wheel_radius * 2.0}</wheel_diameter>
+      <max_wheel_torque>2.0</max_wheel_torque>
+      <max_wheel_acceleration>5.0</max_wheel_acceleration>
+      <command_topic>cmd_vel</command_topic>
+      <odometry_topic>odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+    </plugin>
+  </gazebo>
+
+</robot>

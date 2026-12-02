@@ -1,0 +1,103 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="line_follower_arena">
+
+    <scene>
+      <ambient>0.95 0.95 0.95 1.0</ambient>
+      <background>0.82 0.88 0.95 1.0</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Lantai Arena Putih -->
+    <model name="white_arena_floor">
+      <static>true</static>
+      <link name="floor_link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>10 10</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>10 10</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>1.0 1.0 1.0 1.0</ambient>
+            <diffuse>1.0 1.0 1.0 1.0</diffuse>
+            <specular>0.0 0.0 0.0 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Lintasan Garis Hitam (Lebar 2.5 cm, Sirkuit Tertutup) -->
+    <model name="black_line_track">
+      <static>true</static>
+      <pose>0 0 0.0005 0 0 0</pose>
+      <link name="track_link">
+
+        <!-- Trek Lurus Bawah (Start/Finish) -->
+        <visual name="straight_bottom">
+          <pose>0.75 0.0 0 0 0 0</pose>
+          <geometry><box><size>1.50 0.025 0.001</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+
+        <!-- Tikungan Kanan (180 deg, R = 0.50 m, Pusat (1.50, 0.50)) -->
+        <visual name="curve_r_0"><pose>1.5653 0.0043 0 0 0 0.1309</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_1"><pose>1.6913 0.0381 0 0 0 0.3927</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_2"><pose>1.8044 0.1033 0 0 0 0.6545</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_3"><pose>1.8967 0.1956 0 0 0 0.9163</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_4"><pose>1.9619 0.3087 0 0 0 1.1781</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_5"><pose>1.9957 0.4347 0 0 0 1.4399</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_6"><pose>1.9957 0.5653 0 0 0 1.7017</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_7"><pose>1.9619 0.6913 0 0 0 1.9635</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_8"><pose>1.8967 0.8044 0 0 0 2.2253</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_9"><pose>1.8044 0.8967 0 0 0 2.4871</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_10"><pose>1.6913 0.9619 0 0 0 2.7489</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_r_11"><pose>1.5653 0.9957 0 0 0 3.0107</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+
+        <!-- Trek Lurus Atas -->
+        <visual name="straight_top">
+          <pose>0.75 1.00 0 0 0 0</pose>
+          <geometry><box><size>1.50 0.025 0.001</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+
+        <!-- Tikungan Kiri (180 deg, R = 0.50 m, Pusat (0.00, 0.50)) -->
+        <visual name="curve_l_0"><pose>-0.0653 0.9957 0 0 0 -3.0107</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_1"><pose>-0.1913 0.9619 0 0 0 -2.7489</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_2"><pose>-0.3044 0.8967 0 0 0 -2.4871</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_3"><pose>-0.3967 0.8044 0 0 0 -2.2253</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_4"><pose>-0.4619 0.6913 0 0 0 -1.9635</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_5"><pose>-0.4957 0.5653 0 0 0 -1.7017</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_6"><pose>-0.4957 0.4347 0 0 0 -1.4399</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_7"><pose>-0.4619 0.3087 0 0 0 -1.1781</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_8"><pose>-0.3967 0.1956 0 0 0 -0.9163</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_9"><pose>-0.3044 0.1033 0 0 0 -0.6545</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_10"><pose>-0.1913 0.0381 0 0 0 -0.3927</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="curve_l_11"><pose>-0.0653 0.0043 0 0 0 -0.1309</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+
+      </link>
+    </model>
+
+  </world>
+</sdf>

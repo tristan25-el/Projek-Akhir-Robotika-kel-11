@@ -25,6 +25,7 @@ setup(
     license='MIT',
     entry_points={
         'console_scripts': [
+            'pid_controller = huraken_sim.pid_line_follower:main',
         ],
     },
 )
