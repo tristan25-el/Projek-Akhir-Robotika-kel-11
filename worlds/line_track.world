@@ -12,7 +12,6 @@
       <uri>model://sun</uri>
     </include>
 
-    <!-- Lantai Arena Putih -->
     <model name="white_arena_floor">
       <static>true</static>
       <link name="floor_link">
@@ -20,7 +19,7 @@
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>10 10</size>
+              <size>12 12</size>
             </plane>
           </geometry>
           <surface>
@@ -36,7 +35,7 @@
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>10 10</size>
+              <size>12 12</size>
             </plane>
           </geometry>
           <material>
@@ -48,54 +47,2169 @@
       </link>
     </model>
 
-    <!-- Lintasan Garis Hitam (Lebar 2.5 cm, Sirkuit Tertutup) -->
-    <model name="black_line_track">
+    <model name="complex_line_track">
       <static>true</static>
-      <pose>0 0 0.0005 0 0 0</pose>
       <link name="track_link">
-
-        <!-- Trek Lurus Bawah (Start/Finish) -->
-        <visual name="straight_bottom">
-          <pose>0.75 0.0 0 0 0 0</pose>
-          <geometry><box><size>1.50 0.025 0.001</size></box></geometry>
+        <visual name="bline_0">
+          <pose>1.6976 -1.4766 0.0006 0 0 -1.6690</pose>
+          <geometry><box><size>0.0565 0.0320 0.0010</size></box></geometry>
           <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
         </visual>
-
-        <!-- Tikungan Kanan (180 deg, R = 0.50 m, Pusat (1.50, 0.50)) -->
-        <visual name="curve_r_0"><pose>1.5653 0.0043 0 0 0 0.1309</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_1"><pose>1.6913 0.0381 0 0 0 0.3927</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_2"><pose>1.8044 0.1033 0 0 0 0.6545</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_3"><pose>1.8967 0.1956 0 0 0 0.9163</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_4"><pose>1.9619 0.3087 0 0 0 1.1781</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_5"><pose>1.9957 0.4347 0 0 0 1.4399</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_6"><pose>1.9957 0.5653 0 0 0 1.7017</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_7"><pose>1.9619 0.6913 0 0 0 1.9635</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_8"><pose>1.8967 0.8044 0 0 0 2.2253</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_9"><pose>1.8044 0.8967 0 0 0 2.4871</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_10"><pose>1.6913 0.9619 0 0 0 2.7489</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_r_11"><pose>1.5653 0.9957 0 0 0 3.0107</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-
-        <!-- Trek Lurus Atas -->
-        <visual name="straight_top">
-          <pose>0.75 1.00 0 0 0 0</pose>
-          <geometry><box><size>1.50 0.025 0.001</size></box></geometry>
+        <visual name="bline_1">
+          <pose>1.6882 -1.5240 0.0006 0 0 -1.8653</pose>
+          <geometry><box><size>0.0565 0.0320 0.0010</size></box></geometry>
           <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
         </visual>
-
-        <!-- Tikungan Kiri (180 deg, R = 0.50 m, Pusat (0.00, 0.50)) -->
-        <visual name="curve_l_0"><pose>-0.0653 0.9957 0 0 0 -3.0107</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_1"><pose>-0.1913 0.9619 0 0 0 -2.7489</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_2"><pose>-0.3044 0.8967 0 0 0 -2.4871</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_3"><pose>-0.3967 0.8044 0 0 0 -2.2253</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_4"><pose>-0.4619 0.6913 0 0 0 -1.9635</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_5"><pose>-0.4957 0.5653 0 0 0 -1.7017</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_6"><pose>-0.4957 0.4347 0 0 0 -1.4399</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_7"><pose>-0.4619 0.3087 0 0 0 -1.1781</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_8"><pose>-0.3967 0.1956 0 0 0 -0.9163</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_9"><pose>-0.3044 0.1033 0 0 0 -0.6545</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_10"><pose>-0.1913 0.0381 0 0 0 -0.3927</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-        <visual name="curve_l_11"><pose>-0.0653 0.0043 0 0 0 -0.1309</pose><geometry><box><size>0.145 0.025 0.001</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
-
+        <visual name="bline_2">
+          <pose>1.6697 -1.5686 0.0006 0 0 -2.0617</pose>
+          <geometry><box><size>0.0565 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_3">
+          <pose>1.6429 -1.6088 0.0006 0 0 -2.2580</pose>
+          <geometry><box><size>0.0565 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_4">
+          <pose>1.6088 -1.6429 0.0006 0 0 -2.4544</pose>
+          <geometry><box><size>0.0565 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_5">
+          <pose>1.5686 -1.6697 0.0006 0 0 -2.6507</pose>
+          <geometry><box><size>0.0565 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_6">
+          <pose>1.5240 -1.6882 0.0006 0 0 -2.8471</pose>
+          <geometry><box><size>0.0565 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_7">
+          <pose>1.4766 -1.6976 0.0006 0 0 -3.0434</pose>
+          <geometry><box><size>0.0565 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_8">
+          <pose>0.0012 -1.7000 0.0006 0 0 3.1416</pose>
+          <geometry><box><size>2.9105 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_9">
+          <pose>-1.4744 -1.6976 0.0006 0 0 3.0434</pose>
+          <geometry><box><size>0.0570 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_10">
+          <pose>-1.5222 -1.6881 0.0006 0 0 2.8471</pose>
+          <geometry><box><size>0.0570 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_11">
+          <pose>-1.5673 -1.6694 0.0006 0 0 2.6507</pose>
+          <geometry><box><size>0.0570 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_12">
+          <pose>-1.6078 -1.6423 0.0006 0 0 2.4544</pose>
+          <geometry><box><size>0.0570 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_13">
+          <pose>-1.6423 -1.6078 0.0006 0 0 2.2580</pose>
+          <geometry><box><size>0.0570 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_14">
+          <pose>-1.6694 -1.5673 0.0006 0 0 2.0617</pose>
+          <geometry><box><size>0.0570 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_15">
+          <pose>-1.6881 -1.5222 0.0006 0 0 1.8653</pose>
+          <geometry><box><size>0.0570 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_16">
+          <pose>-1.6976 -1.4744 0.0006 0 0 1.6690</pose>
+          <geometry><box><size>0.0570 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_17">
+          <pose>-1.7000 -1.3650 0.0006 0 0 1.5708</pose>
+          <geometry><box><size>0.1780 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_18">
+          <pose>-1.6969 -1.2567 0.0006 0 0 1.4399</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_19">
+          <pose>-1.6849 -1.2117 0.0006 0 0 1.1781</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_20">
+          <pose>-1.6616 -1.1714 0.0006 0 0 0.9163</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_21">
+          <pose>-1.6286 -1.1384 0.0006 0 0 0.6545</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_22">
+          <pose>-1.5883 -1.1151 0.0006 0 0 0.3927</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_23">
+          <pose>-1.5433 -1.1031 0.0006 0 0 0.1309</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_24">
+          <pose>-1.4663 -1.1000 0.0006 0 0 0.0000</pose>
+          <geometry><box><size>0.1155 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_25">
+          <pose>-1.3910 -1.1043 0.0006 0 0 -0.1963</pose>
+          <geometry><box><size>0.0519 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_26">
+          <pose>-1.3512 -1.1208 0.0006 0 0 -0.5890</pose>
+          <geometry><box><size>0.0519 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_27">
+          <pose>-1.3208 -1.1512 0.0006 0 0 -0.9817</pose>
+          <geometry><box><size>0.0519 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_28">
+          <pose>-1.3043 -1.1910 0.0006 0 0 -1.3744</pose>
+          <geometry><box><size>0.0519 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_29">
+          <pose>-1.3000 -1.2250 0.0006 0 0 -1.5708</pose>
+          <geometry><box><size>0.0330 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_30">
+          <pose>-1.2957 -1.2590 0.0006 0 0 -1.3744</pose>
+          <geometry><box><size>0.0519 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_31">
+          <pose>-1.2792 -1.2988 0.0006 0 0 -0.9817</pose>
+          <geometry><box><size>0.0519 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_32">
+          <pose>-1.2488 -1.3292 0.0006 0 0 -0.5890</pose>
+          <geometry><box><size>0.0519 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_33">
+          <pose>-1.2090 -1.3457 0.0006 0 0 -0.1963</pose>
+          <geometry><box><size>0.0519 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_34">
+          <pose>-1.1088 -1.3500 0.0006 0 0 0.0000</pose>
+          <geometry><box><size>0.1655 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_35">
+          <pose>-1.0067 -1.3469 0.0006 0 0 0.1309</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_36">
+          <pose>-0.9617 -1.3349 0.0006 0 0 0.3927</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_37">
+          <pose>-0.9214 -1.3116 0.0006 0 0 0.6545</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_38">
+          <pose>-0.8884 -1.2786 0.0006 0 0 0.9163</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_39">
+          <pose>-0.8651 -1.2383 0.0006 0 0 1.1781</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_40">
+          <pose>-0.8531 -1.1933 0.0006 0 0 1.4399</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_41">
+          <pose>-0.8500 -1.1250 0.0006 0 0 1.5708</pose>
+          <geometry><box><size>0.0980 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_42">
+          <pose>-0.8531 -1.0567 0.0006 0 0 1.7017</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_43">
+          <pose>-0.8651 -1.0117 0.0006 0 0 1.9635</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_44">
+          <pose>-0.8884 -0.9714 0.0006 0 0 2.2253</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_45">
+          <pose>-0.9214 -0.9384 0.0006 0 0 2.4871</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_46">
+          <pose>-0.9617 -0.9151 0.0006 0 0 2.7489</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_47">
+          <pose>-1.0067 -0.9031 0.0006 0 0 3.0107</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_48">
+          <pose>-1.0600 -0.9000 0.0006 0 0 3.1416</pose>
+          <geometry><box><size>0.0680 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_49">
+          <pose>-1.1147 -0.8961 0.0006 0 0 2.9845</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_50">
+          <pose>-1.1617 -0.8808 0.0006 0 0 2.6704</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_51">
+          <pose>-1.2017 -0.8517 0.0006 0 0 2.3562</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_52">
+          <pose>-1.2308 -0.8117 0.0006 0 0 2.0420</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_53">
+          <pose>-1.2461 -0.7647 0.0006 0 0 1.7279</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_54">
+          <pose>-1.2500 -0.6200 0.0006 0 0 1.5708</pose>
+          <geometry><box><size>0.2480 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="pad_55">
+          <pose>-1.2500 -0.3509 0.0004 0 0 1.5708</pose>
+          <geometry><box><size>0.2982 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_55">
+          <pose>-1.2500 -0.3509 0.0012 0 0 1.5708</pose>
+          <geometry><box><size>0.3062 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_56">
+          <pose>-1.2512 -0.1896 0.0004 0 0 1.6726</pose>
+          <geometry><box><size>0.0244 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_56">
+          <pose>-1.2500 -0.2018 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_56">
+          <pose>-1.2512 -0.1896 0.0012 0 0 1.6726</pose>
+          <geometry><box><size>0.0324 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_57">
+          <pose>-1.2561 -0.1659 0.0004 0 0 1.8762</pose>
+          <geometry><box><size>0.0244 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_57">
+          <pose>-1.2525 -0.1775 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_57">
+          <pose>-1.2561 -0.1659 0.0012 0 0 1.8762</pose>
+          <geometry><box><size>0.0324 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_58">
+          <pose>-1.2658 -0.1436 0.0004 0 0 2.0799</pose>
+          <geometry><box><size>0.0244 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_58">
+          <pose>-1.2598 -0.1542 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_58">
+          <pose>-1.2658 -0.1436 0.0012 0 0 2.0799</pose>
+          <geometry><box><size>0.0324 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_59">
+          <pose>-1.2797 -0.1237 0.0004 0 0 2.2835</pose>
+          <geometry><box><size>0.0244 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_59">
+          <pose>-1.2717 -0.1329 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_59">
+          <pose>-1.2797 -0.1237 0.0012 0 0 2.2835</pose>
+          <geometry><box><size>0.0324 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_60">
+          <pose>-1.5150 0.1000 0.0004 0 0 2.3853</pose>
+          <geometry><box><size>0.6251 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_60">
+          <pose>-1.2877 -0.1145 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_60">
+          <pose>-1.5150 0.1000 0.0012 0 0 2.3853</pose>
+          <geometry><box><size>0.6331 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_61">
+          <pose>-1.7503 0.3237 0.0004 0 0 2.2835</pose>
+          <geometry><box><size>0.0244 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_61">
+          <pose>-1.7423 0.3145 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_61">
+          <pose>-1.7503 0.3237 0.0012 0 0 2.2835</pose>
+          <geometry><box><size>0.0324 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_62">
+          <pose>-1.7642 0.3436 0.0004 0 0 2.0799</pose>
+          <geometry><box><size>0.0244 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_62">
+          <pose>-1.7583 0.3329 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_62">
+          <pose>-1.7642 0.3436 0.0012 0 0 2.0799</pose>
+          <geometry><box><size>0.0324 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_63">
+          <pose>-1.7739 0.3659 0.0004 0 0 1.8762</pose>
+          <geometry><box><size>0.0244 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_63">
+          <pose>-1.7702 0.3542 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_63">
+          <pose>-1.7739 0.3659 0.0012 0 0 1.8762</pose>
+          <geometry><box><size>0.0324 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_64">
+          <pose>-1.7788 0.3896 0.0004 0 0 1.6726</pose>
+          <geometry><box><size>0.0244 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_64">
+          <pose>-1.7775 0.3775 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_64">
+          <pose>-1.7788 0.3896 0.0012 0 0 1.6726</pose>
+          <geometry><box><size>0.0324 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_65">
+          <pose>-1.7800 0.6543 0.0004 0 0 1.5708</pose>
+          <geometry><box><size>0.5051 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_65">
+          <pose>-1.7800 0.4018 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_65">
+          <pose>-1.7800 0.6543 0.0012 0 0 1.5708</pose>
+          <geometry><box><size>0.5131 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_66">
+          <pose>-1.7791 0.9172 0.0004 0 0 1.4846</pose>
+          <geometry><box><size>0.0207 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_66">
+          <pose>-1.7800 0.9069 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_66">
+          <pose>-1.7791 0.9172 0.0012 0 0 1.4846</pose>
+          <geometry><box><size>0.0287 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_67">
+          <pose>-1.7756 0.9375 0.0004 0 0 1.3121</pose>
+          <geometry><box><size>0.0207 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_67">
+          <pose>-1.7782 0.9275 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_67">
+          <pose>-1.7756 0.9375 0.0012 0 0 1.3121</pose>
+          <geometry><box><size>0.0287 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_68">
+          <pose>-1.7686 0.9568 0.0004 0 0 1.1397</pose>
+          <geometry><box><size>0.0207 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_68">
+          <pose>-1.7729 0.9475 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_68">
+          <pose>-1.7686 0.9568 0.0012 0 0 1.1397</pose>
+          <geometry><box><size>0.0287 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_69">
+          <pose>-1.7584 0.9747 0.0004 0 0 0.9672</pose>
+          <geometry><box><size>0.0207 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_69">
+          <pose>-1.7643 0.9662 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_69">
+          <pose>-1.7584 0.9747 0.0012 0 0 0.9672</pose>
+          <geometry><box><size>0.0287 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_70">
+          <pose>-1.6150 1.1500 0.0004 0 0 0.8810</pose>
+          <geometry><box><size>0.4323 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_70">
+          <pose>-1.7526 0.9833 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_70">
+          <pose>-1.6150 1.1500 0.0012 0 0 0.8810</pose>
+          <geometry><box><size>0.4403 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_71">
+          <pose>-1.4716 1.3253 0.0004 0 0 0.9672</pose>
+          <geometry><box><size>0.0207 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_71">
+          <pose>-1.4774 1.3167 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_71">
+          <pose>-1.4716 1.3253 0.0012 0 0 0.9672</pose>
+          <geometry><box><size>0.0287 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_72">
+          <pose>-1.4614 1.3432 0.0004 0 0 1.1397</pose>
+          <geometry><box><size>0.0207 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_72">
+          <pose>-1.4657 1.3338 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_72">
+          <pose>-1.4614 1.3432 0.0012 0 0 1.1397</pose>
+          <geometry><box><size>0.0287 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_73">
+          <pose>-1.4544 1.3625 0.0004 0 0 1.3121</pose>
+          <geometry><box><size>0.0207 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_73">
+          <pose>-1.4571 1.3525 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_73">
+          <pose>-1.4544 1.3625 0.0012 0 0 1.3121</pose>
+          <geometry><box><size>0.0287 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_74">
+          <pose>-1.4509 1.3828 0.0004 0 0 1.4846</pose>
+          <geometry><box><size>0.0207 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_74">
+          <pose>-1.4518 1.3725 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_74">
+          <pose>-1.4509 1.3828 0.0012 0 0 1.4846</pose>
+          <geometry><box><size>0.0287 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_75">
+          <pose>-1.4500 1.4816 0.0004 0 0 1.5708</pose>
+          <geometry><box><size>0.1769 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_75">
+          <pose>-1.4500 1.3931 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_75">
+          <pose>-1.4500 1.4816 0.0012 0 0 1.5708</pose>
+          <geometry><box><size>0.1849 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_76">
+          <pose>-1.4469 1.5933 0.0004 0 0 1.4399</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_76">
+          <pose>-1.4500 1.5700 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_76">
+          <pose>-1.4469 1.5933 0.0012 0 0 1.4399</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_77">
+          <pose>-1.4349 1.6383 0.0004 0 0 1.1781</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_77">
+          <pose>-1.4439 1.6166 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_77">
+          <pose>-1.4349 1.6383 0.0012 0 0 1.1781</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_78">
+          <pose>-1.4116 1.6786 0.0004 0 0 0.9163</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_78">
+          <pose>-1.4259 1.6600 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_78">
+          <pose>-1.4116 1.6786 0.0012 0 0 0.9163</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_79">
+          <pose>-1.3786 1.7116 0.0004 0 0 0.6545</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_79">
+          <pose>-1.3973 1.6973 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_79">
+          <pose>-1.3786 1.7116 0.0012 0 0 0.6545</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_80">
+          <pose>-1.3383 1.7349 0.0004 0 0 0.3927</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_80">
+          <pose>-1.3600 1.7259 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_80">
+          <pose>-1.3383 1.7349 0.0012 0 0 0.3927</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_81">
+          <pose>-1.2933 1.7469 0.0004 0 0 0.1309</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_81">
+          <pose>-1.3166 1.7439 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_81">
+          <pose>-1.2933 1.7469 0.0012 0 0 0.1309</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_82">
+          <pose>-1.1138 1.7500 0.0004 0 0 0.0000</pose>
+          <geometry><box><size>0.3125 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_82">
+          <pose>-1.2700 1.7500 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_82">
+          <pose>-1.1138 1.7500 0.0012 0 0 0.0000</pose>
+          <geometry><box><size>0.3205 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_83">
+          <pose>-0.9332 1.7461 0.0004 0 0 -0.1571</pose>
+          <geometry><box><size>0.0493 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_83">
+          <pose>-0.9575 1.7500 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_83">
+          <pose>-0.9332 1.7461 0.0012 0 0 -0.1571</pose>
+          <geometry><box><size>0.0573 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_84">
+          <pose>-0.8869 1.7311 0.0004 0 0 -0.4712</pose>
+          <geometry><box><size>0.0493 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_84">
+          <pose>-0.9088 1.7423 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_84">
+          <pose>-0.8869 1.7311 0.0012 0 0 -0.4712</pose>
+          <geometry><box><size>0.0573 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_85">
+          <pose>-0.8475 1.7025 0.0004 0 0 -0.7854</pose>
+          <geometry><box><size>0.0493 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_85">
+          <pose>-0.8649 1.7199 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_85">
+          <pose>-0.8475 1.7025 0.0012 0 0 -0.7854</pose>
+          <geometry><box><size>0.0573 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_86">
+          <pose>-0.8189 1.6631 0.0004 0 0 -1.0996</pose>
+          <geometry><box><size>0.0493 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_86">
+          <pose>-0.8301 1.6851 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_86">
+          <pose>-0.8189 1.6631 0.0012 0 0 -1.0996</pose>
+          <geometry><box><size>0.0573 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_87">
+          <pose>-0.8039 1.6168 0.0004 0 0 -1.4137</pose>
+          <geometry><box><size>0.0493 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_87">
+          <pose>-0.8077 1.6412 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_87">
+          <pose>-0.8039 1.6168 0.0012 0 0 -1.4137</pose>
+          <geometry><box><size>0.0573 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_88">
+          <pose>-0.8000 1.5211 0.0004 0 0 -1.5708</pose>
+          <geometry><box><size>0.1428 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_88">
+          <pose>-0.8000 1.5925 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_88">
+          <pose>-0.8000 1.5211 0.0012 0 0 -1.5708</pose>
+          <geometry><box><size>0.1508 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_89">
+          <pose>-0.8012 1.4380 0.0004 0 0 -1.6690</pose>
+          <geometry><box><size>0.0235 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_89">
+          <pose>-0.8000 1.4497 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_89">
+          <pose>-0.8012 1.4380 0.0012 0 0 -1.6690</pose>
+          <geometry><box><size>0.0315 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_90">
+          <pose>-0.8057 1.4150 0.0004 0 0 -1.8653</pose>
+          <geometry><box><size>0.0235 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_90">
+          <pose>-0.8023 1.4263 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_90">
+          <pose>-0.8057 1.4150 0.0012 0 0 -1.8653</pose>
+          <geometry><box><size>0.0315 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_91">
+          <pose>-0.8147 1.3934 0.0004 0 0 -2.0617</pose>
+          <geometry><box><size>0.0235 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_91">
+          <pose>-0.8091 1.4038 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_91">
+          <pose>-0.8147 1.3934 0.0012 0 0 -2.0617</pose>
+          <geometry><box><size>0.0315 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_92">
+          <pose>-0.8277 1.3739 0.0004 0 0 -2.2580</pose>
+          <geometry><box><size>0.0235 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_92">
+          <pose>-0.8202 1.3830 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_92">
+          <pose>-0.8277 1.3739 0.0012 0 0 -2.2580</pose>
+          <geometry><box><size>0.0315 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_93">
+          <pose>-1.0750 1.1250 0.0004 0 0 -2.3562</pose>
+          <geometry><box><size>0.6784 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_93">
+          <pose>-0.8351 1.3649 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_93">
+          <pose>-1.0750 1.1250 0.0012 0 0 -2.3562</pose>
+          <geometry><box><size>0.6864 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_94">
+          <pose>-1.3223 0.8761 0.0004 0 0 -2.2580</pose>
+          <geometry><box><size>0.0235 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_94">
+          <pose>-1.3149 0.8851 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_94">
+          <pose>-1.3223 0.8761 0.0012 0 0 -2.2580</pose>
+          <geometry><box><size>0.0315 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_95">
+          <pose>-1.3353 0.8566 0.0004 0 0 -2.0617</pose>
+          <geometry><box><size>0.0235 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_95">
+          <pose>-1.3298 0.8670 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_95">
+          <pose>-1.3353 0.8566 0.0012 0 0 -2.0617</pose>
+          <geometry><box><size>0.0315 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_96">
+          <pose>-1.3443 0.8350 0.0004 0 0 -1.8653</pose>
+          <geometry><box><size>0.0235 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_96">
+          <pose>-1.3409 0.8462 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_96">
+          <pose>-1.3443 0.8350 0.0012 0 0 -1.8653</pose>
+          <geometry><box><size>0.0315 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_97">
+          <pose>-1.3488 0.8120 0.0004 0 0 -1.6690</pose>
+          <geometry><box><size>0.0235 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_97">
+          <pose>-1.3477 0.8237 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_97">
+          <pose>-1.3488 0.8120 0.0012 0 0 -1.6690</pose>
+          <geometry><box><size>0.0315 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_98">
+          <pose>-1.3500 0.6301 0.0004 0 0 -1.5708</pose>
+          <geometry><box><size>0.3403 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_98">
+          <pose>-1.3500 0.8003 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_98">
+          <pose>-1.3500 0.6301 0.0012 0 0 -1.5708</pose>
+          <geometry><box><size>0.3483 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_99">
+          <pose>-1.3469 0.4367 0.0004 0 0 -1.4399</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_99">
+          <pose>-1.3500 0.4600 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_99">
+          <pose>-1.3469 0.4367 0.0012 0 0 -1.4399</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_100">
+          <pose>-1.3349 0.3917 0.0004 0 0 -1.1781</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_100">
+          <pose>-1.3439 0.4134 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_100">
+          <pose>-1.3349 0.3917 0.0012 0 0 -1.1781</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_101">
+          <pose>-1.3116 0.3514 0.0004 0 0 -0.9163</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_101">
+          <pose>-1.3259 0.3700 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_101">
+          <pose>-1.3116 0.3514 0.0012 0 0 -0.9163</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_102">
+          <pose>-1.2786 0.3184 0.0004 0 0 -0.6545</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_102">
+          <pose>-1.2973 0.3327 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_102">
+          <pose>-1.2786 0.3184 0.0012 0 0 -0.6545</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_103">
+          <pose>-1.2383 0.2951 0.0004 0 0 -0.3927</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_103">
+          <pose>-1.2600 0.3041 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_103">
+          <pose>-1.2383 0.2951 0.0012 0 0 -0.3927</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_104">
+          <pose>-1.1933 0.2831 0.0004 0 0 -0.1309</pose>
+          <geometry><box><size>0.0470 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_104">
+          <pose>-1.2166 0.2861 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_104">
+          <pose>-1.1933 0.2831 0.0012 0 0 -0.1309</pose>
+          <geometry><box><size>0.0550 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_105">
+          <pose>-1.0183 0.2800 0.0004 0 0 0.0000</pose>
+          <geometry><box><size>0.3035 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_105">
+          <pose>-1.1700 0.2800 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_105">
+          <pose>-1.0183 0.2800 0.0012 0 0 0.0000</pose>
+          <geometry><box><size>0.3115 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_106">
+          <pose>-0.8408 0.2841 0.0004 0 0 0.1571</pose>
+          <geometry><box><size>0.0521 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_106">
+          <pose>-0.8665 0.2800 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_106">
+          <pose>-0.8408 0.2841 0.0012 0 0 0.1571</pose>
+          <geometry><box><size>0.0601 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_107">
+          <pose>-0.7918 0.3000 0.0004 0 0 0.4712</pose>
+          <geometry><box><size>0.0521 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_107">
+          <pose>-0.8150 0.2881 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_107">
+          <pose>-0.7918 0.3000 0.0012 0 0 0.4712</pose>
+          <geometry><box><size>0.0601 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_108">
+          <pose>-0.7502 0.3302 0.0004 0 0 0.7854</pose>
+          <geometry><box><size>0.0521 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_108">
+          <pose>-0.7686 0.3118 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_108">
+          <pose>-0.7502 0.3302 0.0012 0 0 0.7854</pose>
+          <geometry><box><size>0.0601 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_109">
+          <pose>-0.7200 0.3718 0.0004 0 0 1.0996</pose>
+          <geometry><box><size>0.0521 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_109">
+          <pose>-0.7318 0.3486 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_109">
+          <pose>-0.7200 0.3718 0.0012 0 0 1.0996</pose>
+          <geometry><box><size>0.0601 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_110">
+          <pose>-0.7041 0.4208 0.0004 0 0 1.4137</pose>
+          <geometry><box><size>0.0521 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_110">
+          <pose>-0.7081 0.3950 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_110">
+          <pose>-0.7041 0.4208 0.0012 0 0 1.4137</pose>
+          <geometry><box><size>0.0601 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_111">
+          <pose>-0.7000 0.5483 0.0004 0 0 1.5708</pose>
+          <geometry><box><size>0.2035 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_111">
+          <pose>-0.7000 0.4465 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_111">
+          <pose>-0.7000 0.5483 0.0012 0 0 1.5708</pose>
+          <geometry><box><size>0.2115 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="bline_112">
+          <pose>-0.7000 0.7650 0.0006 0 0 1.5708</pose>
+          <geometry><box><size>0.2380 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_113">
+          <pose>-0.6954 0.9030 0.0006 0 0 1.3744</pose>
+          <geometry><box><size>0.0548 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_114">
+          <pose>-0.6779 0.9454 0.0006 0 0 0.9817</pose>
+          <geometry><box><size>0.0548 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_115">
+          <pose>-0.6454 0.9779 0.0006 0 0 0.5890</pose>
+          <geometry><box><size>0.0548 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_116">
+          <pose>-0.6030 0.9954 0.0006 0 0 0.1963</pose>
+          <geometry><box><size>0.0548 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_117">
+          <pose>-0.4846 1.0000 0.0006 0 0 0.0000</pose>
+          <geometry><box><size>0.1989 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_118">
+          <pose>-0.3801 0.9990 0.0006 0 0 -0.1137</pose>
+          <geometry><box><size>0.0262 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_119">
+          <pose>-0.3625 0.9949 0.0006 0 0 -0.3412</pose>
+          <geometry><box><size>0.0262 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_120">
+          <pose>-0.3463 0.9870 0.0006 0 0 -0.5686</pose>
+          <geometry><box><size>0.0262 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_121">
+          <pose>-0.3323 0.9756 0.0006 0 0 -0.7960</pose>
+          <geometry><box><size>0.0262 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_122">
+          <pose>-0.1630 0.7596 0.0006 0 0 -0.9098</pose>
+          <geometry><box><size>0.5390 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_123">
+          <pose>0.0825 0.6380 0.0006 0 0 0.8176</pose>
+          <geometry><box><size>0.2492 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_124">
+          <pose>0.2775 0.8460 0.0006 0 0 0.8176</pose>
+          <geometry><box><size>0.1177 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_125">
+          <pose>0.5700 1.1580 0.0006 0 0 0.8176</pose>
+          <geometry><box><size>0.5344 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_126">
+          <pose>0.9383 1.1617 0.0006 0 0 -0.7854</pose>
+          <geometry><box><size>0.5405 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_127">
+          <pose>1.1326 0.9685 0.0006 0 0 -0.6872</pose>
+          <geometry><box><size>0.0237 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_128">
+          <pose>1.1456 0.9598 0.0006 0 0 -0.4909</pose>
+          <geometry><box><size>0.0237 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_129">
+          <pose>1.1600 0.9538 0.0006 0 0 -0.2945</pose>
+          <geometry><box><size>0.0237 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_130">
+          <pose>1.1753 0.9508 0.0006 0 0 -0.0982</pose>
+          <geometry><box><size>0.0237 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_131">
+          <pose>1.3266 0.9500 0.0006 0 0 -0.0000</pose>
+          <geometry><box><size>0.2949 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_132">
+          <pose>1.4933 0.9469 0.0006 0 0 -0.1309</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_133">
+          <pose>1.5383 0.9349 0.0006 0 0 -0.3927</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_134">
+          <pose>1.5786 0.9116 0.0006 0 0 -0.6545</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_135">
+          <pose>1.6116 0.8786 0.0006 0 0 -0.9163</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_136">
+          <pose>1.6349 0.8383 0.0006 0 0 -1.1781</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_137">
+          <pose>1.6469 0.7933 0.0006 0 0 -1.4399</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_138">
+          <pose>1.6500 0.6650 0.0006 0 0 -1.5708</pose>
+          <geometry><box><size>0.2180 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_139">
+          <pose>1.6461 0.5353 0.0006 0 0 -1.7279</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_140">
+          <pose>1.6308 0.4883 0.0006 0 0 -2.0420</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_141">
+          <pose>1.6017 0.4483 0.0006 0 0 -2.3562</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_142">
+          <pose>1.5617 0.4192 0.0006 0 0 -2.6704</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_143">
+          <pose>1.5147 0.4039 0.0006 0 0 -2.9845</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_144">
+          <pose>1.4500 0.4000 0.0006 0 0 3.1416</pose>
+          <geometry><box><size>0.0880 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_145">
+          <pose>1.3853 0.4039 0.0006 0 0 2.9845</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_146">
+          <pose>1.3383 0.4192 0.0006 0 0 2.6704</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_147">
+          <pose>1.2983 0.4483 0.0006 0 0 2.3562</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_148">
+          <pose>1.2692 0.4883 0.0006 0 0 2.0420</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_149">
+          <pose>1.2539 0.5353 0.0006 0 0 1.7279</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_150">
+          <pose>1.2500 0.5900 0.0006 0 0 1.5708</pose>
+          <geometry><box><size>0.0680 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_151">
+          <pose>1.2469 0.6433 0.0006 0 0 1.7017</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_152">
+          <pose>1.2349 0.6883 0.0006 0 0 1.9635</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_153">
+          <pose>1.2116 0.7286 0.0006 0 0 2.2253</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_154">
+          <pose>1.1786 0.7616 0.0006 0 0 2.4871</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_155">
+          <pose>1.1383 0.7849 0.0006 0 0 2.7489</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_156">
+          <pose>1.0933 0.7969 0.0006 0 0 3.0107</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_157">
+          <pose>0.8500 0.8000 0.0006 0 0 3.1416</pose>
+          <geometry><box><size>0.4480 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_158">
+          <pose>0.6067 0.7969 0.0006 0 0 -3.0107</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_159">
+          <pose>0.5617 0.7849 0.0006 0 0 -2.7489</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_160">
+          <pose>0.5214 0.7616 0.0006 0 0 -2.4871</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_161">
+          <pose>0.4884 0.7286 0.0006 0 0 -2.2253</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_162">
+          <pose>0.4651 0.6883 0.0006 0 0 -1.9635</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_163">
+          <pose>0.4531 0.6433 0.0006 0 0 -1.7017</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_164">
+          <pose>0.4500 0.5100 0.0006 0 0 -1.5708</pose>
+          <geometry><box><size>0.2280 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="pad_165">
+          <pose>0.4500 0.3175 0.0004 0 0 -1.5708</pose>
+          <geometry><box><size>0.1650 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_165">
+          <pose>0.4500 0.3175 0.0012 0 0 -1.5708</pose>
+          <geometry><box><size>0.1730 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_166">
+          <pose>0.4551 0.2092 0.0004 0 0 -1.3744</pose>
+          <geometry><box><size>0.0527 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_166">
+          <pose>0.4500 0.2350 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_166">
+          <pose>0.4551 0.2092 0.0012 0 0 -1.3744</pose>
+          <geometry><box><size>0.0607 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_167">
+          <pose>0.4749 0.1614 0.0004 0 0 -0.9817</pose>
+          <geometry><box><size>0.0527 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_167">
+          <pose>0.4603 0.1833 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_167">
+          <pose>0.4749 0.1614 0.0012 0 0 -0.9817</pose>
+          <geometry><box><size>0.0607 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_168">
+          <pose>0.5114 0.1249 0.0004 0 0 -0.5890</pose>
+          <geometry><box><size>0.0527 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_168">
+          <pose>0.4895 0.1395 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_168">
+          <pose>0.5114 0.1249 0.0012 0 0 -0.5890</pose>
+          <geometry><box><size>0.0607 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_169">
+          <pose>0.5592 0.1051 0.0004 0 0 -0.1963</pose>
+          <geometry><box><size>0.0527 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_169">
+          <pose>0.5333 0.1103 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_169">
+          <pose>0.5592 0.1051 0.0012 0 0 -0.1963</pose>
+          <geometry><box><size>0.0607 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_170">
+          <pose>0.7175 0.1000 0.0004 0 0 0.0000</pose>
+          <geometry><box><size>0.2650 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_170">
+          <pose>0.5850 0.1000 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_170">
+          <pose>0.7175 0.1000 0.0012 0 0 0.0000</pose>
+          <geometry><box><size>0.2730 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_171">
+          <pose>0.8732 0.0963 0.0004 0 0 -0.1571</pose>
+          <geometry><box><size>0.0469 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_171">
+          <pose>0.8500 0.1000 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_171">
+          <pose>0.8732 0.0963 0.0012 0 0 -0.1571</pose>
+          <geometry><box><size>0.0549 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_172">
+          <pose>0.9173 0.0820 0.0004 0 0 -0.4712</pose>
+          <geometry><box><size>0.0469 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_172">
+          <pose>0.8964 0.0927 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_172">
+          <pose>0.9173 0.0820 0.0012 0 0 -0.4712</pose>
+          <geometry><box><size>0.0549 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_173">
+          <pose>0.9548 0.0548 0.0004 0 0 -0.7854</pose>
+          <geometry><box><size>0.0469 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_173">
+          <pose>0.9382 0.0714 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_173">
+          <pose>0.9548 0.0548 0.0012 0 0 -0.7854</pose>
+          <geometry><box><size>0.0549 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_174">
+          <pose>0.9820 0.0173 0.0004 0 0 -1.0996</pose>
+          <geometry><box><size>0.0469 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_174">
+          <pose>0.9714 0.0382 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_174">
+          <pose>0.9820 0.0173 0.0012 0 0 -1.0996</pose>
+          <geometry><box><size>0.0549 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_175">
+          <pose>0.9963 -0.0268 0.0004 0 0 -1.4137</pose>
+          <geometry><box><size>0.0469 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_175">
+          <pose>0.9927 -0.0036 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_175">
+          <pose>0.9963 -0.0268 0.0012 0 0 -1.4137</pose>
+          <geometry><box><size>0.0549 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_176">
+          <pose>1.0000 -0.5650 0.0004 0 0 -1.5708</pose>
+          <geometry><box><size>1.0300 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_176">
+          <pose>1.0000 -0.0500 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_176">
+          <pose>1.0000 -0.5650 0.0012 0 0 -1.5708</pose>
+          <geometry><box><size>1.0380 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="bline_177">
+          <pose>1.0000 -1.1735 0.0006 0 0 -1.5708</pose>
+          <geometry><box><size>0.1950 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_178">
+          <pose>0.9963 -1.2906 0.0006 0 0 -1.7279</pose>
+          <geometry><box><size>0.0559 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_179">
+          <pose>0.9816 -1.3356 0.0006 0 0 -2.0420</pose>
+          <geometry><box><size>0.0559 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_180">
+          <pose>0.9539 -1.3739 0.0006 0 0 -2.3562</pose>
+          <geometry><box><size>0.0559 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_181">
+          <pose>0.9156 -1.4016 0.0006 0 0 -2.6704</pose>
+          <geometry><box><size>0.0559 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_182">
+          <pose>0.8706 -1.4163 0.0006 0 0 -2.9845</pose>
+          <geometry><box><size>0.0559 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_183">
+          <pose>0.7785 -1.4200 0.0006 0 0 3.1416</pose>
+          <geometry><box><size>0.1450 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_184">
+          <pose>0.6853 -1.4161 0.0006 0 0 2.9845</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_185">
+          <pose>0.6383 -1.4008 0.0006 0 0 2.6704</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_186">
+          <pose>0.5983 -1.3717 0.0006 0 0 2.3562</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_187">
+          <pose>0.5692 -1.3317 0.0006 0 0 2.0420</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_188">
+          <pose>0.5539 -1.2847 0.0006 0 0 1.7279</pose>
+          <geometry><box><size>0.0581 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_189">
+          <pose>0.5500 -0.8931 0.0006 0 0 1.5708</pose>
+          <geometry><box><size>0.7418 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_190">
+          <pose>0.5474 -0.5008 0.0006 0 0 1.6731</pose>
+          <geometry><box><size>0.0591 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_191">
+          <pose>0.5371 -0.4510 0.0006 0 0 1.8777</pose>
+          <geometry><box><size>0.0591 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_192">
+          <pose>0.5169 -0.4044 0.0006 0 0 2.0824</pose>
+          <geometry><box><size>0.0591 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_193">
+          <pose>0.4876 -0.3629 0.0006 0 0 2.2870</pose>
+          <geometry><box><size>0.0591 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_194">
+          <pose>0.4505 -0.3282 0.0006 0 0 2.4916</pose>
+          <geometry><box><size>0.0591 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_195">
+          <pose>0.4071 -0.3017 0.0006 0 0 2.6963</pose>
+          <geometry><box><size>0.0591 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_196">
+          <pose>0.1773 -0.2169 0.0006 0 0 2.7986</pose>
+          <geometry><box><size>0.4471 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_197">
+          <pose>-0.0528 -0.1368 0.0006 0 0 2.8792</pose>
+          <geometry><box><size>0.0563 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_198">
+          <pose>-0.1002 -0.1281 0.0006 0 0 3.0406</pose>
+          <geometry><box><size>0.0563 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_199">
+          <pose>-0.1484 -0.1271 0.0006 0 0 -3.0813</pose>
+          <geometry><box><size>0.0563 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_200">
+          <pose>-0.1961 -0.1339 0.0006 0 0 -2.9199</pose>
+          <geometry><box><size>0.0563 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_201">
+          <pose>-0.2421 -0.1482 0.0006 0 0 -2.7586</pose>
+          <geometry><box><size>0.0563 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_202">
+          <pose>-0.3882 -0.2191 0.0006 0 0 -2.6779</pose>
+          <geometry><box><size>0.2845 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_203">
+          <pose>-0.5314 -0.2931 0.0006 0 0 -2.5857</pose>
+          <geometry><box><size>0.0541 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_204">
+          <pose>-0.5679 -0.3207 0.0006 0 0 -2.4012</pose>
+          <geometry><box><size>0.0541 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_205">
+          <pose>-0.5988 -0.3547 0.0006 0 0 -2.2166</pose>
+          <geometry><box><size>0.0541 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_206">
+          <pose>-0.6229 -0.3937 0.0006 0 0 -2.0321</pose>
+          <geometry><box><size>0.0541 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_207">
+          <pose>-0.6395 -0.4365 0.0006 0 0 -1.8476</pose>
+          <geometry><box><size>0.0541 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_208">
+          <pose>-0.6479 -0.4816 0.0006 0 0 -1.6631</pose>
+          <geometry><box><size>0.0541 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_209">
+          <pose>-0.6500 -0.7397 0.0006 0 0 -1.5708</pose>
+          <geometry><box><size>0.4784 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_210">
+          <pose>-0.6474 -1.0002 0.0006 0 0 -1.4690</pose>
+          <geometry><box><size>0.0588 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_211">
+          <pose>-0.6372 -1.0497 0.0006 0 0 -1.2653</pose>
+          <geometry><box><size>0.0588 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_212">
+          <pose>-0.6172 -1.0961 0.0006 0 0 -1.0616</pose>
+          <geometry><box><size>0.0588 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_213">
+          <pose>-0.5881 -1.1375 0.0006 0 0 -0.8579</pose>
+          <geometry><box><size>0.0588 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_214">
+          <pose>-0.5514 -1.1722 0.0006 0 0 -0.6543</pose>
+          <geometry><box><size>0.0588 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_215">
+          <pose>-0.5083 -1.1988 0.0006 0 0 -0.4506</pose>
+          <geometry><box><size>0.0588 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_216">
+          <pose>-0.3455 -1.2607 0.0006 0 0 -0.3488</pose>
+          <geometry><box><size>0.3058 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_217">
+          <pose>-0.1807 -1.3172 0.0006 0 0 -0.2208</pose>
+          <geometry><box><size>0.0590 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_218">
+          <pose>-0.1303 -1.3219 0.0006 0 0 0.0350</pose>
+          <geometry><box><size>0.0590 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_219">
+          <pose>-0.0803 -1.3137 0.0006 0 0 0.2909</pose>
+          <geometry><box><size>0.0590 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_220">
+          <pose>-0.0341 -1.2931 0.0006 0 0 0.5468</pose>
+          <geometry><box><size>0.0590 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_221">
+          <pose>0.0407 -1.2374 0.0006 0 0 0.6747</pose>
+          <geometry><box><size>0.1437 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_222">
+          <pose>0.1055 -1.1832 0.0006 0 0 0.7867</pose>
+          <geometry><box><size>0.0415 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_223">
+          <pose>0.1263 -1.1571 0.0006 0 0 1.0108</pose>
+          <geometry><box><size>0.0415 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_224">
+          <pose>0.1407 -1.1271 0.0006 0 0 1.2348</pose>
+          <geometry><box><size>0.0415 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_225">
+          <pose>0.1481 -1.0946 0.0006 0 0 1.4588</pose>
+          <geometry><box><size>0.0415 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_226">
+          <pose>0.1500 -0.8540 0.0006 0 0 1.5708</pose>
+          <geometry><box><size>0.4559 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_227">
+          <pose>0.1469 -0.6067 0.0006 0 0 1.7017</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_228">
+          <pose>0.1349 -0.5617 0.0006 0 0 1.9635</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_229">
+          <pose>0.1116 -0.5214 0.0006 0 0 2.2253</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_230">
+          <pose>0.0786 -0.4884 0.0006 0 0 2.4871</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_231">
+          <pose>0.0383 -0.4651 0.0006 0 0 2.7489</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_232">
+          <pose>-0.0067 -0.4531 0.0006 0 0 3.0107</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_233">
+          <pose>-0.0750 -0.4500 0.0006 0 0 3.1416</pose>
+          <geometry><box><size>0.0980 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_234">
+          <pose>-0.1433 -0.4531 0.0006 0 0 -3.0107</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_235">
+          <pose>-0.1883 -0.4651 0.0006 0 0 -2.7489</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_236">
+          <pose>-0.2286 -0.4884 0.0006 0 0 -2.4871</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_237">
+          <pose>-0.2616 -0.5214 0.0006 0 0 -2.2253</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_238">
+          <pose>-0.2849 -0.5617 0.0006 0 0 -1.9635</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_239">
+          <pose>-0.2969 -0.6067 0.0006 0 0 -1.7017</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_240">
+          <pose>-0.3000 -0.6750 0.0006 0 0 -1.5708</pose>
+          <geometry><box><size>0.0980 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_241">
+          <pose>-0.2969 -0.7433 0.0006 0 0 -1.4399</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_242">
+          <pose>-0.2849 -0.7883 0.0006 0 0 -1.1781</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_243">
+          <pose>-0.2616 -0.8286 0.0006 0 0 -0.9163</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_244">
+          <pose>-0.2286 -0.8616 0.0006 0 0 -0.6545</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_245">
+          <pose>-0.1883 -0.8849 0.0006 0 0 -0.3927</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_246">
+          <pose>-0.1433 -0.8969 0.0006 0 0 -0.1309</pose>
+          <geometry><box><size>0.0550 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="bline_247">
+          <pose>0.3300 -0.9000 0.0006 0 0 0.0000</pose>
+          <geometry><box><size>0.9080 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="pad_248">
+          <pose>0.9984 -0.9000 0.0004 0 0 0.0000</pose>
+          <geometry><box><size>0.4369 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_248">
+          <pose>0.9984 -0.9000 0.0012 0 0 0.0000</pose>
+          <geometry><box><size>0.4449 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_249">
+          <pose>1.2247 -0.8992 0.0004 0 0 0.0982</pose>
+          <geometry><box><size>0.0157 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_249">
+          <pose>1.2169 -0.9000 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_249">
+          <pose>1.2247 -0.8992 0.0012 0 0 0.0982</pose>
+          <geometry><box><size>0.0237 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_250">
+          <pose>1.2400 -0.8962 0.0004 0 0 0.2945</pose>
+          <geometry><box><size>0.0157 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_250">
+          <pose>1.2325 -0.8985 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_250">
+          <pose>1.2400 -0.8962 0.0012 0 0 0.2945</pose>
+          <geometry><box><size>0.0237 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_251">
+          <pose>1.2544 -0.8902 0.0004 0 0 0.4909</pose>
+          <geometry><box><size>0.0157 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_251">
+          <pose>1.2475 -0.8939 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_251">
+          <pose>1.2544 -0.8902 0.0012 0 0 0.4909</pose>
+          <geometry><box><size>0.0237 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_252">
+          <pose>1.2674 -0.8815 0.0004 0 0 0.6872</pose>
+          <geometry><box><size>0.0157 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_252">
+          <pose>1.2613 -0.8865 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_252">
+          <pose>1.2674 -0.8815 0.0012 0 0 0.6872</pose>
+          <geometry><box><size>0.0237 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_253">
+          <pose>1.3500 -0.8000 0.0004 0 0 0.7854</pose>
+          <geometry><box><size>0.2166 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_253">
+          <pose>1.2734 -0.8766 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_253">
+          <pose>1.3500 -0.8000 0.0012 0 0 0.7854</pose>
+          <geometry><box><size>0.2246 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_254">
+          <pose>1.4326 -0.7185 0.0004 0 0 0.6872</pose>
+          <geometry><box><size>0.0157 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_254">
+          <pose>1.4266 -0.7234 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_254">
+          <pose>1.4326 -0.7185 0.0012 0 0 0.6872</pose>
+          <geometry><box><size>0.0237 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_255">
+          <pose>1.4456 -0.7098 0.0004 0 0 0.4909</pose>
+          <geometry><box><size>0.0157 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_255">
+          <pose>1.4387 -0.7135 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_255">
+          <pose>1.4456 -0.7098 0.0012 0 0 0.4909</pose>
+          <geometry><box><size>0.0237 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_256">
+          <pose>1.4600 -0.7038 0.0004 0 0 0.2945</pose>
+          <geometry><box><size>0.0157 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_256">
+          <pose>1.4525 -0.7061 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_256">
+          <pose>1.4600 -0.7038 0.0012 0 0 0.2945</pose>
+          <geometry><box><size>0.0237 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_257">
+          <pose>1.4753 -0.7008 0.0004 0 0 0.0982</pose>
+          <geometry><box><size>0.0157 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_257">
+          <pose>1.4675 -0.7015 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_257">
+          <pose>1.4753 -0.7008 0.0012 0 0 0.0982</pose>
+          <geometry><box><size>0.0237 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_258">
+          <pose>1.5353 -0.7000 0.0004 0 0 0.0000</pose>
+          <geometry><box><size>0.1044 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_258">
+          <pose>1.4831 -0.7000 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_258">
+          <pose>1.5353 -0.7000 0.0012 0 0 0.0000</pose>
+          <geometry><box><size>0.1124 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_259">
+          <pose>1.6090 -0.7043 0.0004 0 0 -0.1963</pose>
+          <geometry><box><size>0.0439 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_259">
+          <pose>1.5875 -0.7000 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_259">
+          <pose>1.6090 -0.7043 0.0012 0 0 -0.1963</pose>
+          <geometry><box><size>0.0519 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_260">
+          <pose>1.6488 -0.7208 0.0004 0 0 -0.5890</pose>
+          <geometry><box><size>0.0439 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_260">
+          <pose>1.6306 -0.7086 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_260">
+          <pose>1.6488 -0.7208 0.0012 0 0 -0.5890</pose>
+          <geometry><box><size>0.0519 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_261">
+          <pose>1.6792 -0.7512 0.0004 0 0 -0.9817</pose>
+          <geometry><box><size>0.0439 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_261">
+          <pose>1.6670 -0.7330 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_261">
+          <pose>1.6792 -0.7512 0.0012 0 0 -0.9817</pose>
+          <geometry><box><size>0.0519 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_262">
+          <pose>1.6957 -0.7910 0.0004 0 0 -1.3744</pose>
+          <geometry><box><size>0.0439 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_262">
+          <pose>1.6914 -0.7694 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_262">
+          <pose>1.6957 -0.7910 0.0012 0 0 -1.3744</pose>
+          <geometry><box><size>0.0519 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="pad_263">
+          <pose>1.7000 -0.9812 0.0004 0 0 -1.5708</pose>
+          <geometry><box><size>0.3375 0.2200 0.0008</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="padj_263">
+          <pose>1.7000 -0.8125 0.0004 0 0 0</pose>
+          <geometry><cylinder><radius>0.1100</radius><length>0.0008</length></cylinder></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
+        <visual name="wline_263">
+          <pose>1.7000 -0.9812 0.0012 0 0 -1.5708</pose>
+          <geometry><box><size>0.3455 0.0320 0.0008</size></box></geometry>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+        </visual>
+        <visual name="bline_264">
+          <pose>1.7000 -1.3013 0.0006 0 0 -1.5708</pose>
+          <geometry><box><size>0.3105 0.0320 0.0010</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material>
+        </visual>
       </link>
     </model>
 

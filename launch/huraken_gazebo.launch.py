@@ -26,7 +26,6 @@ def generate_launch_description():
         }]
     )
 
-    # Jalankan gzserver saja (tanpa plugin eol_gui yang menyebabkan crash)
     gzserver_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(pkg_gazebo_ros, 'launch', 'gzserver.launch.py')
@@ -40,14 +39,14 @@ def generate_launch_description():
         arguments=[
             '-topic', 'robot_description',
             '-entity', 'huraken_robot',
-            '-x', '0.20',
-            '-y', '0.0',
-            '-z', '0.02'
+            '-x', '0.0',
+            '-y', '-1.70',
+            '-z', '0.02',
+            '-Y', '3.14159'
         ],
         output='screen'
     )
 
-    # Buka gzclient bersih setelah jeda 3 detik
     gzclient_delayed = TimerAction(
         period=3.0,
         actions=[

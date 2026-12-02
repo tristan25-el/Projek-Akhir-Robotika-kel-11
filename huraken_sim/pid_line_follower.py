@@ -9,33 +9,31 @@ class PidLineFollower(Node):
     def __init__(self):
         super().__init__('pid_line_follower')
 
-        # Deklarasi parameter default
-        self.declare_parameter('kp', 0.85)
+        self.declare_parameter('kp', 0.90)
         self.declare_parameter('ki', 0.00)
-        self.declare_parameter('kd', 0.15)
-        self.declare_parameter('base_speed', 0.25)
-        self.declare_parameter('min_speed', 0.10)
-        self.declare_parameter('speed_drop_gain', 0.04)
-        self.declare_parameter('max_angular', 2.50)
+        self.declare_parameter('kd', 0.18)
+        self.declare_parameter('base_speed', 0.22)
+        self.declare_parameter('min_speed', 0.09)
+        self.declare_parameter('speed_drop_gain', 0.035)
+        self.declare_parameter('max_angular', 2.80)
         self.declare_parameter('ir_threshold', 120.0)
         self.declare_parameter('control_rate', 50.0)
 
         self._load_params()
         self.add_on_set_parameters_callback(self._on_param_change)
 
-        # Bobot sensor dari kiri (ir_0) ke kanan (ir_8)
-        # Positif = garis di kiri (butuh angular.z positif / belok kiri)
         self.weights = [4.0, 3.0, 2.0, 1.0, 0.0, -1.0, -2.0, -3.0, -4.0]
         self.ir_values = [255.0] * 9
         self.sensor_ready = [False] * 9
 
-        # State PID
         self.prev_error = 0.0
         self.last_valid_error = 0.0
         self.integral = 0.0
         self.integral_limit = 5.0
+        self.lost_counter = 0
+        self.last_mode = 'BLK'
+        self.transition_hold = 0
 
-        # Subscriber untuk 9 sensor IR
         self.ir_subs = []
         for idx in range(9):
             topic = f'/ir_{idx}/image_raw'
@@ -47,15 +45,13 @@ class PidLineFollower(Node):
             )
             self.ir_subs.append(sub)
 
-        # Publisher kecepatan robot
         self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 10)
 
-        # Timer loop kontrol PID
         self.dt = 1.0 / self.control_rate
         self.timer = self.create_timer(self.dt, self._control_loop)
         self.log_counter = 0
 
-        self.get_logger().info('Node PID Line Follower (9-IR) aktif. Menunggu data sensor...')
+        self.get_logger().info('Node PID Line Follower (Smooth Transition) aktif.')
 
     def _load_params(self):
         self.kp = self.get_parameter('kp').value
@@ -77,7 +73,6 @@ class PidLineFollower(Node):
 
     def _ir_callback(self, msg: Image, idx: int):
         if len(msg.data) > 0:
-            # Rata-rata intensitas piksel grayscale L8 (0=hitam, 255=putih)
             self.ir_values[idx] = sum(msg.data) / len(msg.data)
             self.sensor_ready[idx] = True
 
@@ -85,53 +80,105 @@ class PidLineFollower(Node):
         if not all(self.sensor_ready):
             return
 
-        # Konversi ke biner: 1 jika mendeteksi garis hitam, 0 jika lantai putih
-        bits = [1 if val < self.ir_threshold else 0 for val in self.ir_values]
-        active_count = sum(bits)
-
+        dark_bits = [1 if val < self.ir_threshold else 0 for val in self.ir_values]
+        dark_count = sum(dark_bits)
         cmd = Twist()
 
-        if active_count > 0:
-            # Hitung error posisi garis menggunakan weighted average
+        # Tahan lurus singkat saat melintasi batas WHT <-> BLK
+        if self.transition_hold > 0:
+            self.transition_hold -= 1
+            mode = 'TRN'
+            bits = dark_bits
+            error = 0.0
+            cmd.linear.x = float(self.base_speed * 0.70)
+            cmd.angular.z = 0.0
+            self._publish_and_log(cmd, mode, bits, error)
+            return
+
+        if dark_count == 9:
+            mode = 'CRS'
+            bits = dark_bits
+            error = 0.0
+            self.lost_counter = 0
+            cmd.linear.x = float(self.base_speed * 0.75)
+            cmd.angular.z = 0.0
+
+        elif 6 <= dark_count <= 8:
+            if self.last_mode == 'BLK' and abs(self.last_valid_error) < 1.5:
+                self.transition_hold = int(0.14 * self.control_rate)
+            self.last_mode = 'WHT'
+            mode = 'WHT'
+            bits = [1 - b for b in dark_bits]
+            active_count = sum(bits)
             error = sum(b * w for b, w in zip(bits, self.weights)) / active_count
             self.last_valid_error = error
+            self.lost_counter = 0
+            cmd.linear.x, cmd.angular.z = self._compute_pid(error)
 
-            # Komponen PID
-            self.integral = max(
-                -self.integral_limit,
-                min(self.integral_limit, self.integral + error * self.dt)
-            )
-            derivative = (error - self.prev_error) / self.dt
-            self.prev_error = error
+        elif 1 <= dark_count <= 5:
+            # Deteksi batas miring saat keluar dari WHT (blok gelap menempel tepi)
+            is_edge_block = (dark_count >= 4) and (dark_bits[0] == 1 or dark_bits[8] == 1)
+            if self.last_mode == 'WHT' and is_edge_block:
+                self.transition_hold = int(0.14 * self.control_rate)
+                mode = 'TRN'
+                bits = dark_bits
+                error = 0.0
+                cmd.linear.x = float(self.base_speed * 0.70)
+                cmd.angular.z = 0.0
+            else:
+                self.last_mode = 'BLK'
+                mode = 'BLK'
+                bits = dark_bits
+                error = sum(b * w for b, w in zip(bits, self.weights)) / dark_count
+                self.last_valid_error = error
+                self.lost_counter = 0
+                cmd.linear.x, cmd.angular.z = self._compute_pid(error)
 
-            angular_z = (self.kp * error) + (self.ki * self.integral) + (self.kd * derivative)
-            angular_z = max(-self.max_angular, min(self.max_angular, angular_z))
-
-            # Perlambat sedikit saat error besar agar stabil di tikungan
-            linear_x = max(self.min_speed, self.base_speed - self.speed_drop_gain * abs(error))
-
-            cmd.linear.x = float(linear_x)
-            cmd.angular.z = float(angular_z)
         else:
-            # Recovery jika garis sempat hilang: putar ke arah terakhir garis terdeteksi
-            cmd.linear.x = float(self.min_speed * 0.5)
-            turn_dir = 1.0 if self.last_valid_error >= 0.0 else -1.0
-            cmd.angular.z = float(turn_dir * self.max_angular * 0.6)
-            error = self.last_valid_error
+            bits = dark_bits
+            self.lost_counter += 1
+            gap_limit = int(0.45 * self.control_rate)
 
+            if abs(self.last_valid_error) < 1.2 and self.lost_counter <= gap_limit:
+                mode = 'GAP'
+                error = 0.0
+                cmd.linear.x = float(self.base_speed * 0.80)
+                cmd.angular.z = 0.0
+            else:
+                mode = 'REC'
+                error = self.last_valid_error
+                turn_dir = 1.0 if self.last_valid_error >= 0.0 else -1.0
+                cmd.linear.x = float(self.min_speed * 0.45)
+                cmd.angular.z = float(turn_dir * self.max_angular * 0.65)
+
+        self._publish_and_log(cmd, mode, bits, error)
+
+    def _publish_and_log(self, cmd, mode, bits, error):
         self.cmd_pub.publish(cmd)
-
-        # Log status setiap 0.5 detik (25 iterasi pada 50 Hz)
         self.log_counter += 1
         if self.log_counter >= 25:
             self.log_counter = 0
             bit_str = ''.join(str(b) for b in bits)
             self.get_logger().info(
-                f'IR:[{bit_str}] | err:{error:+.2f} | v:{cmd.linear.x:.2f} | w:{cmd.angular.z:+.2f}'
+                f'[{mode}] IR:[{bit_str}] | err:{error:+.2f} | v:{cmd.linear.x:.2f} | w:{cmd.angular.z:+.2f}'
             )
 
+    def _compute_pid(self, error: float):
+        self.integral = max(
+            -self.integral_limit,
+            min(self.integral_limit, self.integral + error * self.dt)
+        )
+        derivative = (error - self.prev_error) / self.dt
+        self.prev_error = error
+
+        angular_z = (self.kp * error) + (self.ki * self.integral) + (self.kd * derivative)
+        angular_z = max(-self.max_angular, min(self.max_angular, angular_z))
+        linear_x = max(self.min_speed, self.base_speed - self.speed_drop_gain * abs(error))
+        return float(linear_x), float(angular_z)
+
     def stop_robot(self):
-        self.cmd_pub.publish(Twist())
+        if rclpy.ok():
+            self.cmd_pub.publish(Twist())
 
 
 def main(args=None):
@@ -144,7 +191,8 @@ def main(args=None):
     finally:
         node.stop_robot()
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == '__main__':
